@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adrian Bautista — Short-form Video Editor</title>
+<meta name="description" content="Adrian Bautista, video editor for TikTok, Instagram Reels and YouTube Shorts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0e12; --surface:#161821; --line:#2a2d3a; --text:#eceaf2; --muted:#9a98a8;
+  --accent:#a58bff; --playhead:#ff4d5e;
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+  --body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* Timeline header: the playhead tracks your scroll position */
+header{position:sticky;top:0;z-index:10;background:rgba(13,14,18,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:56px}
+.logo{font:800 1.15rem var(--display);text-decoration:none}
+nav{display:flex;gap:24px}
+nav a{color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:500}
+nav a:hover{color:var(--text)}
+.ruler{height:14px;position:relative;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 24px)}
+.ruler::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line)}
+.playhead{position:absolute;top:0;bottom:-1px;left:0;width:2px;background:var(--playhead);transform:translateX(0);will-change:transform}
+.playhead::before{content:"";position:absolute;top:0;left:-5px;border:6px solid transparent;border-top-color:var(--playhead);border-bottom:0}
+
+/* Hero */
+.hero{padding:96px 0 72px;display:grid;grid-template-columns:1.3fr .7fr;gap:48px;align-items:center}
+h1{font:800 clamp(2.6rem,7vw,5.2rem)/.98 var(--display);letter-spacing:-.03em}
+.hero p{margin-top:24px;max-width:46ch;color:var(--muted);font-size:1.2rem}
+.cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 24px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--line);transition:background .2s,border-color .2s}
+.btn.primary{background:var(--accent);color:#14102a;border-color:var(--accent)}
+.btn.primary:hover{background:#b9a5ff}
+.btn:not(.primary):hover{border-color:var(--muted)}
+.phone{justify-self:end;width:min(260px,100%);aspect-ratio:9/16;border-radius:28px;border:1px solid var(--line);background:linear-gradient(160deg,#2a2150,#14151d 60%);position:relative;overflow:hidden;display:grid;place-items:center}
+.phone video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.phone span{position:relative;font:500 .9rem var(--body);color:var(--muted);text-align:center;padding:0 24px}
+
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font:800 clamp(1.8rem,4vw,2.6rem)/1.1 var(--display);letter-spacing:-.02em;margin-bottom:12px}
+.lead{color:var(--muted);max-width:56ch;margin-bottom:40px}
+
+/* Work */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:28px 20px;align-items:start;grid-auto-flow:dense}
+.clip.wide{grid-column:span 2}
+@media (max-width:560px){.clip.wide{grid-column:auto}}
+.clip{margin:0}
+.clip .player{position:relative;aspect-ratio:var(--ratio,9/16);border-radius:16px;overflow:hidden;background:var(--surface);border:1px solid var(--line);transition:border-color .2s}
+.clip .player:hover{border-color:var(--accent)}
+.clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.clip .soon{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:.9rem}
+.clip figcaption{padding:12px 4px 0}
+.clip h3{font:500 1.05rem/1.25 var(--display)}
+.clip small{color:var(--muted);font-size:.85rem}
+
+/* About + skills */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.two p+p{margin-top:16px}
+.jobs{display:grid;gap:20px}.jobs b{display:block}.jobs span{color:var(--muted)}
+.desk{width:100%;max-width:420px;border-radius:16px;border:1px solid var(--line);justify-self:end}
+.stats{display:flex;gap:32px;margin-top:28px;flex-wrap:wrap}
+.stats b{display:block;font:800 1.9rem var(--display)}
+.stats span{color:var(--muted);font-size:.9rem}
+.skills{display:grid;gap:24px}
+.skills h3{font:500 1rem var(--display);color:var(--muted);margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags li{list-style:none;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:.95rem}
+
+/* Contact */
+form{display:grid;gap:14px;max-width:520px}
+label{font-size:.9rem;color:var(--muted)}
+input,textarea{width:100%;margin-top:6px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit}
+textarea{min-height:130px;resize:vertical}
+form .btn{justify-self:start;cursor:pointer;font:600 1rem var(--body)}
+.links{display:flex;gap:20px;flex-wrap:wrap;margin-top:32px}
+.links a{color:var(--muted)}
+.links a:hover{color:var(--text)}
+footer{padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+
+@media (max-width:760px){
+  .hero,.two{grid-template-columns:1fr}
+  .phone{justify-self:start;width:200px}
+  nav{gap:16px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">Adrian Bautista</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a><a href="#about">About</a><a href="#background">Background</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+  <div class="ruler" aria-hidden="true"><div class="playhead" id="playhead"></div></div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <h1>Adrian Bautista</h1>
+      <p>Video editor and short-form content specialist. I edit TikToks, Reels and Shorts for creators, brands and businesses.</p>
+      <div class="cta">
+        <a class="btn primary" href="#work">See my work</a>
+        <a class="btn" href="#contact">Hire me</a>
+      </div>
+    </div>
+    <div class="phone"><img src="images/adrian.jpg" alt="Portrait of Adrian Bautista" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <h2>Selected work</h2>
+      <p class="lead">Short-form edits for creators, brands and businesses. Press play on any clip to watch it.</p>
+      <div class="grid" id="grid"></div>
+      <p style="margin-top:32px"><a class="btn" href="https://www.youtube.com/playlist?list=PLBsb79I0Mf88" target="_blank" rel="noopener">Watch the full playlist on YouTube</a></p>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap two">
+      <div>
+        <h2>About me</h2>
+        <p>Hi! I’m Adrian, a video editor with 3 years of experience creating engaging content for creators, brands and businesses. I specialize in editing TikTok, Instagram Reels and YouTube Shorts, focusing on storytelling, dynamic captions, smooth transitions and audience retention.</p>
+        <p>I use Adobe Premiere Pro, DaVinci Resolve, CapCut and Adobe Photoshop to deliver high-quality videos that capture attention and help clients grow their online presence.</p>
+        <div class="stats">
+          <div><b>3 yrs</b><span>editing experience</span></div>
+          <div><b>3</b><span>studios and agencies</span></div>
+          <div><b>2022</b><span>freelancing since</span></div>
+        </div>
+      </div>
+      <div class="skills" id="skills">
+        <div><h3>Software</h3><ul class="tags"><li>Premiere Pro</li><li>DaVinci Resolve</li><li>CapCut</li><li>Photoshop</li></ul></div>
+        <div><h3>Expertise</h3><ul class="tags"><li>Branding and visual communication</li><li>Digital illustration</li><li>Creative project management</li><li>Content visualization and execution</li><li>Brand refresh and transformation</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="background">
+    <div class="wrap two">
+      <div>
+        <h2>Background</h2>
+        <div class="jobs">
+          <div><b>Freelance Video Editor</b><span>2022–Present</span></div>
+          <div><b>Elitera Studio</b><span>Reels Editor, 2022–2025</span></div>
+          <div><b>Husky Digital</b><span>Short-form content editor, 2023–2025</span></div>
+          <div><b>Sphere Rocket VA</b><span>Reels Editor, 2024–2025</span></div>
+        </div>
+      </div>
+      <img class="desk" src="images/desk.jpg" alt="Adrian editing video at his desk">
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Work with me</h2>
+      <p class="lead">Tell me about your project and I’ll get back to you.</p>
+      <!-- Replace YOUR_FORM_ID with your Formspree form ID (formspree.io) -->
+      <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <label>Name<input name="name" required autocomplete="name"></label>
+        <label>Email<input name="email" type="email" required autocomplete="email"></label>
+        <label>Project details<textarea name="message" required></textarea></label>
+        <button class="btn primary" type="submit">Send message</button>
+      </form>
+      <div class="links">
+        <a href="mailto:opgeyydee08@gmail.com">opgeyydee08@gmail.com</a>
+        <a href="tel:+639218849811">+63 921 884 9811</a>
+        <a href="https://instagram.com/eyydee.exe" target="_blank" rel="noopener">Instagram @eyydee.exe</a>
+        <a href="https://www.facebook.com/eyydee08" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://m.me/eyydee08" target="_blank" rel="noopener">Messenger</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© <span id="yr"></span> Adrian Bautista. All rights reserved.</div></footer>
+
+<script>
+/* EDIT YOUR PROJECTS HERE.
+   video: path to the video file. poster: cover image shown before playing.
+   ratio: "9/16" (vertical), "1/1" (square) or "16/9" (landscape). Landscape clips are shown wider. */
+const projects = [
+  {title:"IG Reel", tag:"Instagram Reel", video:"videos/ig-reel.mp4", poster:"videos/ig-reel.jpg", ratio:"9/16"},
+  {title:"Semaloop B-rolls x Motion", tag:"Short-form", video:"videos/semaloop-brolls-motion.mp4", poster:"videos/semaloop-brolls-motion.jpg", ratio:"9/16"},
+  {title:"FHW 4-Phase Protocol", tag:"Short-form", video:"videos/fhw-4-phase-protocol.mp4", poster:"videos/fhw-4-phase-protocol.jpg", ratio:"1/1"},
+  {title:"Amazon G", tag:"Video edit", video:"videos/amazon-g.mp4", poster:"videos/amazon-g.jpg", ratio:"16/9"},
+  {title:"Animal Documentary", tag:"Video edit", video:"videos/animal-documentary.mp4", poster:"videos/animal-documentary.jpg", ratio:"16/9"},
+  {title:"Philex Opening", tag:"Video edit", video:"videos/philex-opening.mp4", poster:"videos/philex-opening.jpg", ratio:"16/9"}
+];
+const hues = [265,330,200,20,150,290];
+const grid = document.getElementById("grid");
+
+projects.forEach((p,i)=>{
+  const card = document.createElement("figure");
+  card.className = "clip" + (p.ratio === "16/9" ? " wide" : "");
+  card.style.setProperty("--ratio", p.ratio || "9/16");
+  card.innerHTML = `<div class="player"></div><figcaption><h3></h3><small></small></figcaption>`;
+  card.querySelector("h3").textContent = p.title;
+  card.querySelector("small").textContent = p.tag;
+  const player = card.querySelector(".player");
+  if(p.video){
+    const v = document.createElement("video");
+    v.src = p.video; v.controls = true; v.playsInline = true; v.preload = "metadata";
+    if(p.poster) v.poster = p.poster;
+    player.appendChild(v);
+  } else {
+    player.style.background = `linear-gradient(160deg,hsl(${hues[i%6]} 45% 22%),#14151d 70%)`;
+    player.innerHTML = `<span class="soon">Video coming soon</span>`;
+  }
+  grid.appendChild(card);
+});
+
+/* Playhead follows scroll progress */
+const ph = document.getElementById("playhead");
+const ruler = ph.parentElement;
+function tick(){
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const pct = max > 0 ? scrollY / max : 0;
+  ph.style.transform = `translateX(${pct * (ruler.clientWidth - 2)}px)`;
+}
+addEventListener("scroll",tick,{passive:true});
+addEventListener("resize",tick);
+tick();
+document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
